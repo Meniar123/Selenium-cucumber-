@@ -21,7 +21,7 @@ public class AuthentificationPage extends BasePage {
 	private static WebElement btnLogin;
 	
 
-	public AuthentificationPage(WebDriver driver) {
+	public AuthentificationPage() {
 		super(Setup.getDriver());
 
 	}

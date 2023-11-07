@@ -13,7 +13,6 @@ import static io.cucumber.junit.CucumberOptions.SnippetType.CAMELCASE;
 
 @RunWith(Cucumber.class)
 
-
 /**
  * The @CucumberOptions Annotation is used to define the location of feature
  * files, step definitions, reporting integration.
