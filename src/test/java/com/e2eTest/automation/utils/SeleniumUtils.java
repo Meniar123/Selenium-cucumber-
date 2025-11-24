@@ -1,5 +1,12 @@
 package com.e2eTest.automation.utils;
 
+import java.awt.AWTException;
+import java.awt.Robot;
+import java.awt.Toolkit;
+import java.awt.datatransfer.Clipboard;
+import java.awt.datatransfer.StringSelection;
+import java.awt.event.KeyEvent;
+
 import java.io.FileInputStream;
 import java.time.Duration;
 import java.util.Base64;
@@ -22,6 +29,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
+
 /**
  * This class contains all the methods required by selenium to perform actions
  * on webelement. It is a repository so that same code need not to be written
@@ -141,7 +149,7 @@ public class SeleniumUtils extends BasePage {
 	public String getPageSource() {
 		return driver.getPageSource();
 	}
-
+ // methode non pris dans projet eudonet
 	/**
 	 * method to find an element.
 	 *
@@ -158,7 +166,7 @@ public class SeleniumUtils extends BasePage {
 			throw new NoSuchElementException(message);
 		}
 	}
-
+	 // methode non pris dans projet eudonet
 	/**
 	 * method to find all the elements of specific locator.
 	 *
@@ -471,10 +479,40 @@ public class SeleniumUtils extends BasePage {
 		act.dragAndDrop(from, to).perform();
 	}
 
-	
+	/**
+	 * methode Upload file with robot.
+	 *
+	 * @param imagePath path of the file
+	 */
+	public void uploadFile(String imagePath) {
+
+		StringSelection stringSelection = new StringSelection(imagePath);
+		Clipboard clipBoard = Toolkit.getDefaultToolkit().getSystemClipboard();
+		clipBoard.setContents(stringSelection, null);
+
+		Robot robot = null;
+		try {
+			robot = new Robot();
+		} catch (AWTException e) {
+			LOGGER.info(e);
+		}
+
+		robot.delay(250);
+		robot.keyPress(KeyEvent.VK_ENTER);
+		robot.keyRelease(KeyEvent.VK_ENTER);
+		robot.keyPress(KeyEvent.VK_CONTROL);
+		robot.keyPress(KeyEvent.VK_V);
+		robot.keyRelease(KeyEvent.VK_V);
+		robot.keyRelease(KeyEvent.VK_CONTROL);
+		robot.keyPress(KeyEvent.VK_ENTER);
+		robot.delay(150);
+		robot.keyRelease(KeyEvent.VK_ENTER);
+	}
+
 	/**
 	 * This class is used to select value from dropdown list.
 	 */
+	public class SelectFromListUtils {
 
 		/**
 		 * This method is used to select value from dropdown list by visible text. Here
@@ -512,3 +550,15 @@ public class SeleniumUtils extends BasePage {
 			dropDownList.selectByValue(value);
 		}
 	}
+
+	public void selectDropDownListByVisibleText(WebElement element, String text) {
+		Select dropDownList = new Select(element);
+		dropDownList.selectByVisibleText(text);
+	}
+
+	public void waitVisibiltyElement(By element) {
+		WebDriverWait wait = new WebDriverWait(Setup.getDriver(), Duration.ofSeconds(20));
+		wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(element));
+	}
+
+}

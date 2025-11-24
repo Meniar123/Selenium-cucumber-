@@ -97,7 +97,7 @@ public class Validations extends BasePage {
 	public Boolean isElementNotPresent(By targetElement) {
 		return Setup.getDriver().findElements(targetElement).size() == 0;
 	}
-
+  // methode non prise dans le projet eudonet 
 	/**
 	 * method to take screenshot.
 	 *
